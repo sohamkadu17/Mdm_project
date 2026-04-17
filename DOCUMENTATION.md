@@ -13,6 +13,7 @@ The following requirements are covered:
 7. Interquartile Range (IQR)
 8. Range
 9. Different chart types (Histogram, Box Plot, and one additional Scatter Plot)
+10. Hypothesis testing (Welch Two-Sample t-test)
 
 ## 2. Dataset Description
 A synthetic student-performance dataset was generated using Python for 300 records.
@@ -47,7 +48,9 @@ Dependency file:
    - family_income_k
    - exam_score
 4. Save statistics table to outputs/descriptive_statistics.csv.
-5. Generate visualizations (Histogram and Box Plot for each numeric field, plus Scatter Plot).
+5. Run hypothesis test on exam scores by attendance group.
+6. Save hypothesis test results to outputs/hypothesis_test_results.csv.
+7. Generate visualizations (Histogram and Box Plot for each numeric field, plus Scatter Plot).
 
 Main script:
 - analysis.py
@@ -86,6 +89,8 @@ For a variable x with n observations x1, x2, ..., xn:
   - data/student_performance_dataset.csv
 - Statistical measures:
   - outputs/descriptive_statistics.csv
+- Hypothesis test:
+  - outputs/hypothesis_test_results.csv
 - Charts directory:
   - outputs/charts
 
@@ -118,6 +123,23 @@ From the project root folder:
 - The script uses a fixed random seed (42), so results are reproducible.
 - Dataset is self-created according to assignment option.
 - If your editor shows import warnings but script runs fine, select the same Python interpreter used for package installation.
+
+## 10. Hypothesis Test Details
+Test used:
+- Welch Two-Sample t-test (independent samples, unequal variance)
+
+Variables:
+- Dependent variable: exam_score
+- Group variable: attendance_group (High vs Low)
+
+Hypotheses:
+- H0: Mean exam scores are equal for High and Low attendance groups.
+- H1: Mean exam scores are different for High and Low attendance groups.
+
+Decision rule:
+- Significance level alpha = 0.05
+- If p-value < 0.05, reject H0.
+- Otherwise, fail to reject H0.
 
 ## 9. Quick Submission Checklist
 - analysis.py

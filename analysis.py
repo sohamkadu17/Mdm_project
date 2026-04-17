@@ -2,6 +2,7 @@ import os
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from scipy.stats import ttest_ind
 from create_dataset import create_dataset
 
 def calculate_statistics(df, numeric_cols):
@@ -71,6 +72,45 @@ def create_charts(df, numeric_cols, out_dir="outputs/charts"):
     plt.close()
 
 
+def run_hypothesis_test(df, alpha=0.05):
+    """Run Welch's t-test for exam scores by attendance group."""
+    high_scores = df.loc[df["attendance_group"] == "High", "exam_score"]
+    low_scores = df.loc[df["attendance_group"] == "Low", "exam_score"]
+
+    t_stat, p_value = ttest_ind(high_scores, low_scores, equal_var=False)
+
+    h0 = "Mean exam scores are equal for High and Low attendance groups."
+    h1 = "Mean exam scores are different for High and Low attendance groups."
+
+    decision = "Reject H0" if p_value < alpha else "Fail to reject H0"
+    interpretation = (
+        "Attendance group has a statistically significant relationship with exam score."
+        if p_value < alpha
+        else "No statistically significant difference in exam scores between groups."
+    )
+
+    return pd.DataFrame(
+        [
+            {
+                "test_name": "Welch Two-Sample t-test",
+                "dependent_variable": "exam_score",
+                "group_variable": "attendance_group (High vs Low)",
+                "alpha": alpha,
+                "h0": h0,
+                "h1": h1,
+                "high_group_n": int(high_scores.shape[0]),
+                "low_group_n": int(low_scores.shape[0]),
+                "high_group_mean": high_scores.mean(),
+                "low_group_mean": low_scores.mean(),
+                "t_statistic": t_stat,
+                "p_value": p_value,
+                "decision": decision,
+                "interpretation": interpretation,
+            }
+        ]
+    )
+
+
 
 def main():
     os.makedirs("data", exist_ok=True)
@@ -86,10 +126,15 @@ def main():
     stats_path = "outputs/descriptive_statistics.csv"
     stats_df.to_csv(stats_path, index=False)
 
+    hypothesis_df = run_hypothesis_test(df, alpha=0.05)
+    hypothesis_path = "outputs/hypothesis_test_results.csv"
+    hypothesis_df.to_csv(hypothesis_path, index=False)
+
     create_charts(df, numeric_cols, out_dir="outputs/charts")
 
     print("Dataset created:", dataset_path)
     print("Statistics saved:", stats_path)
+    print("Hypothesis test saved:", hypothesis_path)
     print("Charts saved in: outputs/charts")
 
 
