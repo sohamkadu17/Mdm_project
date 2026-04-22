@@ -127,14 +127,13 @@ def main():
     stats_df.to_csv(stats_path, index=False)
 
     hypothesis_df = run_hypothesis_test(df, alpha=0.05)
-    hypothesis_path = "outputs/hypothesis_test_results.csv"
-    hypothesis_df.to_csv(hypothesis_path, index=False)
 
     create_charts(df, numeric_cols, out_dir="outputs/charts")
 
     print("Dataset created:", dataset_path)
     print("Statistics saved:", stats_path)
-    print("Hypothesis test saved:", hypothesis_path)
+    print("\nHypothesis test results:")
+    print(hypothesis_df.to_string(index=False))
     print("Charts saved in: outputs/charts")
 
 
